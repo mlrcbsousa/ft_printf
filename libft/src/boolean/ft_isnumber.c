@@ -1,18 +1,20 @@
 /* ************************************************************************** */
 /*                                                                            */
 /*                                                        :::      ::::::::   */
-/*   ft_ternary.c                                       :+:      :+:    :+:   */
+/*   ft_isnumber.c                                      :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: msousa <mlrcbsousa@gmail.com>              +#+  +:+       +#+        */
+/*   By: msousa <msousa@student.42.fr>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2021/04/23 00:29:17 by msousa            #+#    #+#             */
-/*   Updated: 2021/04/24 01:50:25 by msousa           ###   ########.fr       */
+/*   Created: 2021/11/18 13:48:55 by msousa            #+#    #+#             */
+/*   Updated: 2022/02/10 18:55:57 by msousa           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-int	ft_ternary(int condition, int a, int b)
+#include "libft.h"
+
+t_bool	ft_isnumber(char *str)
 {
-	if (condition)
-		return (a);
-	return (b);
+	if (*str == '-')
+		str++;
+	return (ft_isnumber_u(str));
 }

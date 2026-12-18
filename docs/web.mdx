@@ -13,8 +13,8 @@ shows what ft_printf wrote, its return value, the bytes, and what printf prints.
 
 ```bash
 clang --target=wasm32 -O2 -nostdlib -ffreestanding -fno-builtin \
-  -I web/wasm/include -I includes -I libft -Wl,--no-entry -Wl,--export=ft_printf \
-  -o ft_printf.wasm web/wasm/runtime.c ft_printf.c srcs/*.c libft/*.c
+  -I web/wasm/include -I includes -I libft/include -Wl,--no-entry -Wl,--export=ft_printf \
+  -o ft_printf.wasm web/wasm/runtime.c ft_printf.c srcs/*.c <libft/src/*/*.c minus file/, get_next_line and ft_printf>
 ```
 
 On wasm32 a variadic function gets one extra parameter: a pointer to a buffer holding the

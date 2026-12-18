@@ -1,18 +1,20 @@
 /* ************************************************************************** */
 /*                                                                            */
 /*                                                        :::      ::::::::   */
-/*   ft_isalnum.c                                       :+:      :+:    :+:   */
+/*   ft_fabs.c                                          :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
 /*   By: msousa <mlrcbsousa@gmail.com>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2021/04/12 22:49:38 by msousa            #+#    #+#             */
-/*   Updated: 2021/04/12 22:49:47 by msousa           ###   ########.fr       */
+/*   Created: 2021/11/08 15:51:20 by msousa            #+#    #+#             */
+/*   Updated: 2021/11/08 16:19:55 by msousa           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "libft.h"
 
-int	ft_isalnum(int c)
+double	ft_fabs(double n)
 {
-	return (ft_isalpha(c) || ft_isdigit(c));
+	if (n == 0)
+		return (0);
+	return ((double)ft_ternary(n < 0, -1, 1) * n);
 }
