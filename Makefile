@@ -15,17 +15,19 @@ CC			= gcc
 RM			= rm -f
 AR			= ar rcs
 LIBFT		= libft
-INC			= -I includes -I ${LIBFT}
+INC			= -I includes -I ${LIBFT}/include
 
 NAME		= libftprintf.a
 
 SRCS		= ft_printf.c $(wildcard srcs/*.c)
+# libft 2 ships its own copy of ft_printf; this project's sources replace it.
+LIBFT_SRCS	= $(filter-out ${LIBFT}/src/print/ft_printf%.c,$(sort $(wildcard ${LIBFT}/src/*/*.c)))
+# what the tests and the browser build link: no file reading
+LIBFT_PURE	= $(filter-out ${LIBFT}/src/file/% ${LIBFT}/src/string/get_next_line.c,${LIBFT_SRCS})
 
-OBJS		= ${SRCS:.c=.o}
+OBJS		= ${SRCS:.c=.o} ${LIBFT_SRCS:.c=.o}
 
 ${NAME}: 	${OBJS}
-					${MAKE} -C ${LIBFT}
-					mv ${LIBFT}/libft.a $@
 					${AR} $@ $^
 
 %.o:%.c
@@ -34,7 +36,6 @@ ${NAME}: 	${OBJS}
 all: 			${NAME}
 
 clean:
-					${MAKE} clean -C ${LIBFT}
 					${RM} ${OBJS}
 
 fclean: 	clean
@@ -44,12 +45,12 @@ re: 			fclean all
 
 test:		## tests/test.c against the C library's printf, with AddressSanitizer and UBSan
 					${CC} ${CFLAGS} -Wno-format -g -fsanitize=address,undefined -fno-sanitize-recover=undefined \
-						${INC} tests/test.c ${SRCS} $(filter-out ${LIBFT}/get_next_line.c,$(wildcard ${LIBFT}/*.c)) -o tests/run
+						${INC} tests/test.c ${SRCS} ${LIBFT_PURE} -o tests/run
 					./tests/run
 
 test32:		## the same tests as a 32-bit build, where va_list is a plain pointer (needs gcc-multilib)
 					${CC} -m32 ${CFLAGS} -Wno-format -g ${INC} tests/test.c ${SRCS} \
-						$(filter-out ${LIBFT}/get_next_line.c,$(wildcard ${LIBFT}/*.c)) -o tests/run32
+						${LIBFT_PURE} -o tests/run32
 					./tests/run32
 
 web:		## browser playground: the C compiled to WebAssembly (needs clang)
@@ -65,7 +66,10 @@ docs-serve:	web  ## live-reload docs at http://localhost:3000
 e2e:		docs  ## Playwright on the built site (SITE_URL=... for the live one)
 					cd web && npx playwright test
 
+libft-sync:	## vendor libft release V (make libft-sync V=2.1.0); never edit libft/ by hand
+					sh libft/sync.sh ${V}
+
 help:		## list targets
 					@grep -E '^[a-z0-9-]+:.*##' Makefile | sed 's/:.*##/\t/' | expand -t 14
 
-.PHONY: 	re clean fclean all test test32 web docs docs-serve e2e help
+.PHONY: 	re clean fclean all test test32 web docs docs-serve e2e libft-sync help

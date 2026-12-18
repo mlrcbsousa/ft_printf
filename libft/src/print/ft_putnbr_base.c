@@ -1,39 +1,30 @@
 /* ************************************************************************** */
 /*                                                                            */
 /*                                                        :::      ::::::::   */
-/*   ft_substr.c                                        :+:      :+:    :+:   */
+/*   ft_putnbr_base.c                                   :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
 /*   By: msousa <mlrcbsousa@gmail.com>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2021/04/12 23:13:39 by msousa            #+#    #+#             */
-/*   Updated: 2021/04/12 23:13:44 by msousa           ###   ########.fr       */
+/*   Created: 2021/04/23 19:32:01 by msousa            #+#    #+#             */
+/*   Updated: 2021/04/23 20:20:00 by msousa           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "libft.h"
 
-char	*ft_substr(char const *s, unsigned int start, size_t len)
+void	ft_putnbr_base(long long nb, char *radix)
 {
-	char			*str;
-	const char		*save;
-	unsigned int	i;
+	size_t	base;
 
-	if (!s)
-		return (NULL);
-	if (start >= ft_strlen(s))
-		return (ft_strdup(""));
-	while (start--)
-		s++;
-	i = 0;
-	save = s;
-	while (*s && i < len)
+	if (!radix)
+		return ;
+	base = ft_strlen(radix);
+	if (nb < 0)
 	{
-		s++;
-		i++;
+		ft_putchar('-');
+		nb *= -1;
 	}
-	str = (char *)malloc(sizeof(*s) * (i + 1));
-	if (!str)
-		return (NULL);
-	ft_strlcpy(str, save, i + 1);
-	return (str);
+	if (nb > (long long)base - 1)
+		ft_putnbr_base(nb / base, radix);
+	ft_putchar(radix[nb % base]);
 }

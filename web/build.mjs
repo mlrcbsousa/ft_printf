@@ -8,12 +8,15 @@ import { execFileSync } from "node:child_process";
 import { build } from "esbuild";
 
 const srcs = readdirSync("../srcs").filter((f) => f.endsWith(".c")).sort().map((f) => `../srcs/${f}`);
-// get_next_line reads files; ft_printf never calls it, so it stays out.
-const lib = readdirSync("../libft").filter((f) => f.endsWith(".c") && !f.startsWith("get_next_line")).sort().map((f) => `../libft/${f}`);
+// libft 2, minus its own copy of ft_printf (this project's sources replace it)
+// and the parts that read files (ft_printf never calls them).
+const lib = readdirSync("../libft/src", { recursive: true })
+  .filter((f) => f.endsWith(".c") && !/^file\/|get_next_line|ft_printf/.test(f.replaceAll("\\", "/")))
+  .sort().map((f) => `../libft/src/${f}`);
 mkdirSync("dist", { recursive: true });
 execFileSync(process.env.CLANG ?? "clang", [
   "--target=wasm32", "-std=gnu17", "-O2", "-nostdlib", "-ffreestanding", "-fno-builtin", "-Wall", "-Wextra", "-Werror",
-  "-I", "wasm/include", "-I", "../includes", "-I", "../libft",
+  "-I", "wasm/include", "-I", "../includes", "-I", "../libft/include",
   "-Wl,--no-entry", "-Wl,--export=ft_printf", "-Wl,--export=malloc", "-Wl,--export=free", "-Wl,--export=live_allocations", "-Wl,--allow-undefined",
   "-o", "dist/ft_printf.wasm", "wasm/runtime.c", "../ft_printf.c", ...srcs, ...lib,
 ], { stdio: "inherit" });

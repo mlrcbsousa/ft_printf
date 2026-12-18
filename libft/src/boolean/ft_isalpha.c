@@ -1,23 +1,18 @@
 /* ************************************************************************** */
 /*                                                                            */
 /*                                                        :::      ::::::::   */
-/*   ft_strlen.c                                        :+:      :+:    :+:   */
+/*   ft_isalpha.c                                       :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: msousa <mlrcbsousa@gmail.com>              +#+  +:+       +#+        */
+/*   By: msousa <msousa@student.42.fr>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2021/04/12 23:11:12 by msousa            #+#    #+#             */
-/*   Updated: 2021/04/12 23:11:19 by msousa           ###   ########.fr       */
+/*   Created: 2021/04/12 22:50:05 by msousa            #+#    #+#             */
+/*   Updated: 2022/02/10 21:58:37 by msousa           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "libft.h"
 
-size_t	ft_strlen(const char *str)
+t_bool	ft_isalpha(int c)
 {
-	size_t	length;
-
-	length = 0;
-	while (*str++)
-		length++;
-	return (length);
+	return ((c >= 'a' && c <= 'z') || (c >= 'A' && c <= 'Z'));
 }

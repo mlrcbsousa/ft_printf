@@ -30,7 +30,7 @@ int main(void)
 ```
 
 ```bash
-cc main.c -I includes -I libft -L . -lftprintf
+cc main.c -I includes -I libft/include -L . -lftprintf
 ```
 
 ## Conversions
