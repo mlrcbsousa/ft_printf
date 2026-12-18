@@ -1,0 +1,28 @@
+---
+title: Development
+description: Build, test and document ft_printf. Make targets, CI and the docs site.
+---
+
+| Target | What it does |
+|--------|--------------|
+| `make` | `libftprintf.a`, libft included |
+| `make test` | `tests/test.c` against the C library's printf, with sanitizers |
+| `make test32` | the same tests as a 32-bit build (needs gcc-multilib) |
+| `make web` | the WebAssembly playground in `web/dist/` (needs clang and lld) |
+| `make docs` | the docs site in `site/`, with the playground at `/demo/` |
+| `make docs-serve` | docs with live reload on http://localhost:3000 |
+| `make e2e` | Playwright tests against the built site |
+| `make help` | list the targets |
+
+## CI
+
+- `.github/workflows/test.yml`: norminette, then the regression test and `make test` as 64-bit and 32-bit builds, on every push and pull request.
+- `.github/workflows/pages.yml`: build the docs and the playground, run Playwright, deploy
+  `master` to GitHub Pages, then run Playwright again on the live site and check that it
+  serves the deployed commit.
+
+## Docs site
+
+[Fumadocs](https://fumadocs.dev) with the manuel.software design system. Pages are the
+`.mdx` files in `docs/`; `website/` renders them. Preview images (`docs/assets/og*.jpg`)
+come from `cd web && npm run og`.

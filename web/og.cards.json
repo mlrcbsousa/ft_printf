@@ -1,0 +1,18 @@
+[
+  {
+    "out": "../docs/assets/og.jpg",
+    "path": "ft_printf",
+    "title": ["printf,", "from scratch."],
+    "meta": "C · variadic arguments · tested against printf",
+    "image": "../docs/assets/playground.png",
+    "position": "30% 30%"
+  },
+  {
+    "out": "../docs/assets/og-demo.jpg",
+    "path": "ft_printf/demo",
+    "title": ["Any format,", "real C."],
+    "meta": "ft_printf playground · WebAssembly, no emscripten",
+    "image": "../docs/assets/playground.png",
+    "position": "30% 30%"
+  }
+]

@@ -27,3 +27,5 @@ jobs:
         run: |
           gcc ${{ matrix.arch }} -Wall -Wextra -Iincludes -Ilibft tests/regression.c libftprintf.a -o regression
           ./regression
+      - name: Comparison tests against printf (sanitizers on 64-bit)
+        run: make ${{ matrix.arch && 'test32' || 'test' }}

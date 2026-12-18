@@ -1,0 +1,26 @@
+---
+title: Playground
+description: Try ft_printf in the browser. The C compiled to WebAssembly, called with arguments laid out by JavaScript.
+---
+
+[Open the playground](demo/). Type a format string; each conversion gets an input. The page
+shows what ft_printf wrote, its return value, the bytes, and what printf prints.
+**Share** copies a link with your format and arguments.
+
+<ButtonLink href="demo/">Open the playground</ButtonLink>
+
+## Calling a variadic C function from JavaScript
+
+```bash
+clang --target=wasm32 -O2 -nostdlib -ffreestanding -fno-builtin \
+  -I web/wasm/include -I includes -I libft -Wl,--no-entry -Wl,--export=ft_printf \
+  -o ft_printf.wasm web/wasm/runtime.c ft_printf.c srcs/*.c libft/*.c
+```
+
+On wasm32 a variadic function gets one extra parameter: a pointer to a buffer holding the
+`...` arguments, each `int`, `unsigned`, `char` or pointer in a 4-byte slot. So the page
+calls `ft_printf(format, args)` with a buffer it fills itself: numbers as 32-bit values,
+strings copied into WebAssembly memory first.
+
+`web/wasm/runtime.c` provides `malloc`, `free` (with a live-block counter for the leak
+line) and `write`, which hands the bytes to JavaScript. The whole thing is about 2.5 KB.
