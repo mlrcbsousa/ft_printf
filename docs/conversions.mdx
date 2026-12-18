@@ -1,0 +1,28 @@
+---
+title: Conversions
+description: What each ft_printf conversion prints, with edge cases.
+---
+
+`int ft_printf(const char *format, ...)` writes to standard output and returns the number of
+bytes written. Text is copied as is; a `%` followed by one of the letters below is replaced
+by the next argument.
+
+| Conversion | Argument | Prints | Example |
+|-----------|----------|--------|---------|
+| `%c` | `int`, as a character | one byte | `%c` with `'A'` → `A` |
+| `%s` | `char *` | the string, or `(null)` for `NULL` | `%s` with `"hi"` → `hi` |
+| `%p` | `void *` | `0x` and the address in lowercase hex | `%p` with `0x1000` → `0x1000` |
+| `%d` `%i` | `int` | signed decimal | `%d` with `-42` → `-42` |
+| `%u` | `unsigned int` | unsigned decimal | `%u` with `-1` → `4294967295` |
+| `%x` `%X` | `unsigned int` | hex, lower or upper case | `%X` with `255` → `FF` |
+| `%%` | none | a percent sign | `100%%` → `100%` |
+
+## Edge cases
+
+- `%c` with `0` writes a NUL byte and counts it: `ft_printf("[%c]", 0)` returns 3.
+- `%d` with `INT_MIN` prints `-2147483648`.
+- `%s` with `NULL` prints `(null)`, like glibc and macOS.
+- `%p` with `NULL` prints `0x0`, like macOS (glibc prints `(nil)`).
+- A `%` followed by anything else is printed as is, and so is a lone `%` at the end.
+
+No flags, width or precision: `%5d` prints `%5d`.

@@ -1,0 +1,25 @@
+---
+title: Testing
+description: Every case compared with the C library's printf, bytes and return value, under AddressSanitizer and UBSan, on 64-bit, 32-bit and WebAssembly.
+---
+
+```bash
+make test     # 64-bit, AddressSanitizer + UBSan
+make test32   # 32-bit build, where va_list is a plain pointer (needs gcc-multilib)
+```
+
+`tests/test.c` sends `ft_printf`'s output to a temporary file and compares it, byte for byte,
+with `snprintf` from the C library, along with the return value.
+
+| What | Cases |
+|------|-------|
+| Plain text and `%%` | empty format, text only, percent signs in a row |
+| `%c` | every character from 1 to 127, and NUL (counted, not printed) |
+| `%s` | empty, spaces, tabs, newlines, `%` inside, 63-byte string, `NULL` |
+| `%d` `%i` | 0, ±1, ±10, `INT_MAX`, `INT_MIN`, large and small values |
+| `%u` `%x` `%X` | 0, 15, 16, 255, 256, `0xdeadbeef`, `UINT_MAX`, negative ints |
+| `%p` | stack, function and extreme addresses; `NULL` prints `0x0` |
+| Mixed | all conversions in one format, 12 arguments in a row |
+
+The browser tests (`make e2e`) run the same kinds of cases through the WebAssembly build
+against a TypeScript reference, which also checks that every allocation is freed.

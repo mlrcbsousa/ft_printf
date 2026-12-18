@@ -1,0 +1,47 @@
+---
+title: How it works
+description: The format loop, a table of conversion functions, and the variadic argument list.
+---
+
+## The loop
+
+`ft_printf` walks the format one character at a time. A `%` followed by a letter from
+`"cspdiuxX%"` is a conversion; anything else is written as is and counted.
+
+```c
+while (*string)
+{
+    if (*string == '%' && ft_strnchr(FORMATS, string[1]) != -1)
+        length += formatters[ft_strnchr(FORMATS, *++string)](ap);
+    else
+        length += write_one(*string);
+    string++;
+}
+```
+
+## A table instead of a switch
+
+The position of the letter in `FORMATS` indexes an array of function pointers, one per
+conversion. Adding a conversion means adding a letter and a function, not another branch.
+
+| index | 0 | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 |
+|------|---|---|---|---|---|---|---|---|---|
+| letter | c | s | p | d | i | u | x | X | % |
+| function | `format_c` | `format_s` | `format_p` | `format_d` | `format_d` | `format_u` | `format_x` | `format_upperx` | `format_percent` |
+
+Each function takes the argument list, reads one argument with `va_arg`, writes it with
+libft (`ft_itoa`, `ft_uitoa`, `ft_ultoa_base`) and returns how many bytes it wrote.
+
+## Variadic arguments
+
+`va_start` opens the list after the last named parameter, each `va_arg(ap, type)` takes the
+next argument, and `va_end` closes it. Think of `ap` as a bookmark in the list of extra
+arguments.
+
+<Callout title="Passing a va_list to another function">
+A conversion function that calls `va_arg` must get a **pointer** to the list (`va_list *`).
+Passed by value, the caller's bookmark is undefined afterwards. On x86_64 it happens to
+move anyway, because `va_list` is an array there; on WebAssembly, 32-bit x86 and Apple
+Silicon it is a plain pointer, so every conversion would read the first argument again.
+The browser build is how this bug was found.
+</Callout>
