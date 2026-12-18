@@ -1,0 +1,29 @@
+name: test
+
+on:
+  push:
+    branches: [master]
+  pull_request:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        arch: ["", "-m32"]
+    name: test ${{ matrix.arch || '-m64' }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y gcc-multilib
+          pip install norminette
+      - name: Style
+        run: norminette ft_printf.c srcs includes
+      - name: Build
+        run: make CFLAGS="-Wall -Wextra -Werror ${{ matrix.arch }}"
+      - name: Regression tests
+        run: |
+          gcc ${{ matrix.arch }} -Wall -Wextra -Iincludes -Ilibft tests/regression.c libftprintf.a -o regression
+          ./regression
