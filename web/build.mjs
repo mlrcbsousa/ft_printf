@@ -1,5 +1,5 @@
 // Build one self-contained index.html:
-// 1. compile ft_printf's C sources (and the libft it uses) to WebAssembly with
+// 1. compile variadic-printf's C sources (and the c-stdlib copy it uses) to WebAssembly with
 //    clang, no emscripten: it only needs malloc, free and write, which
 //    web/wasm/runtime.c provides,
 // 2. embed the .wasm as base64, 3. type-check and bundle, 4. inline into the page.
@@ -8,7 +8,7 @@ import { execFileSync } from "node:child_process";
 import { build } from "esbuild";
 
 const srcs = readdirSync("../srcs").filter((f) => f.endsWith(".c")).sort().map((f) => `../srcs/${f}`);
-// libft 2, minus its own copy of ft_printf (this project's sources replace it)
+// c-stdlib 2, minus its own copy of ft_printf (this project's sources replace it)
 // and the parts that read files (ft_printf never calls them).
 const lib = readdirSync("../libft/src", { recursive: true })
   .filter((f) => f.endsWith(".c") && !/^file\/|get_next_line|ft_printf/.test(f.replaceAll("\\", "/")))
@@ -30,7 +30,7 @@ const git = (...a) => { try { return execFileSync("git", a, { encoding: "utf8" }
 const sha = process.env.GITHUB_SHA || git("rev-parse", "HEAD") || "unknown";
 const version = git("describe", "--tags", "--always", "--dirty") || sha.slice(0, 7);
 const stamp = { version, sha, built: new Date().toISOString() };
-const siteUrl = (process.env.SITE_URL ?? "https://mlrcbsousa.github.io/ft_printf").replace(/\/$/, "");
+const siteUrl = (process.env.SITE_URL ?? "https://mlrcbsousa.github.io/variadic-printf").replace(/\/$/, "");
 
 execFileSync("npx", ["tsc", "--noEmit"], { stdio: "inherit" });
 const out = await build({ entryPoints: ["src/boot.ts"], bundle: true, format: "esm", minify: true, write: false, target: "es2022" });

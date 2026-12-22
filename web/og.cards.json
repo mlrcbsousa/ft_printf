@@ -1,7 +1,7 @@
 [
   {
     "out": "../docs/assets/og.jpg",
-    "path": "ft_printf",
+    "path": "variadic-printf",
     "title": ["printf,", "from scratch."],
     "meta": "C · variadic arguments · tested against printf",
     "image": "../docs/assets/playground.png",
@@ -9,9 +9,9 @@
   },
   {
     "out": "../docs/assets/og-demo.jpg",
-    "path": "ft_printf/demo",
+    "path": "variadic-printf/demo",
     "title": ["Any format,", "real C."],
-    "meta": "ft_printf playground · WebAssembly, no emscripten",
+    "meta": "variadic-printf playground · WebAssembly, no emscripten",
     "image": "../docs/assets/playground.png",
     "position": "30% 30%"
   }

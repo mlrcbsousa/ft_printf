@@ -1,6 +1,6 @@
 import { expect, test } from "@playwright/test";
 
-// The playground runs ft_printf compiled to WebAssembly. Every example and a
+// The playground runs variadic-printf compiled to WebAssembly. Every example and a
 // spread of single conversions must print what printf prints, return the same
 // length, and free all memory. WebAssembly's va_list is a plain pointer, so this
 // also catches va_list misuse that x86_64 hides.

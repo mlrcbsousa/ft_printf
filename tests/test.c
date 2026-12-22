@@ -1,4 +1,4 @@
-/* Tests for ft_printf: every case is compared with the C library's printf
+/* Tests for variadic-printf: every case is compared with the C library's printf
 ** (output bytes and return value). Built with AddressSanitizer and UBSan by
 ** `make test`. glibc prints "(nil)" for a NULL %p; ft_printf follows macOS and
 ** prints "0x0", so that one case has its own expected string. */

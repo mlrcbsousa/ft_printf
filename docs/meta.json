@@ -1,4 +1,4 @@
 {
-  "title": "ft_printf",
+  "title": "variadic-printf",
   "pages": ["index", "conversions", "how-it-works", "testing", "web", "development"]
 }

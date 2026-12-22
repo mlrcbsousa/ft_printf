@@ -18,11 +18,8 @@ jobs:
         run: |
           sudo apt-get update
           sudo apt-get install -y gcc-multilib
-          pip install norminette
       - name: libft matches libft.lock
         run: sh libft/sync.sh --check
-      - name: Style
-        run: norminette ft_printf.c srcs includes
       - name: Build
         run: make CFLAGS="-Wall -Wextra -Werror ${{ matrix.arch }}"
       - name: Regression tests

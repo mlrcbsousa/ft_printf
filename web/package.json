@@ -1,5 +1,5 @@
 {
-  "name": "ft_printf-web",
+  "name": "variadic-printf-web",
   "private": true,
   "type": "module",
   "scripts": {
