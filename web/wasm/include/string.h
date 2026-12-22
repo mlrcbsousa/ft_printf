@@ -1,2 +1,2 @@
-/* Empty: libft.h includes it, libft needs nothing from it. */
+/* Empty: libft.h includes it, the library needs nothing from it. */
 #include <stddef.h>

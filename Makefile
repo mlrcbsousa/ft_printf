@@ -1,15 +1,3 @@
-# **************************************************************************** #
-#                                                                              #
-#                                                         :::      ::::::::    #
-#    Makefile                                           :+:      :+:    :+:    #
-#                                                     +:+ +:+         +:+      #
-#    By: msousa <mlrcbsousa@gmail.com>              +#+  +:+       +#+         #
-#                                                 +#+#+#+#+#+   +#+            #
-#    Created: 2021/04/21 22:31:25 by msousa            #+#    #+#              #
-#    Updated: 2021/04/22 10:44:55 by msousa           ###   ########.fr        #
-#                                                                              #
-# **************************************************************************** #
-
 CFLAGS	= -Wall -Wextra -Werror
 CC			= gcc
 RM			= rm -f
@@ -20,7 +8,7 @@ INC			= -I includes -I ${LIBFT}/include
 NAME		= libftprintf.a
 
 SRCS		= ft_printf.c $(wildcard srcs/*.c)
-# libft 2 ships its own copy of ft_printf; this project's sources replace it.
+# c-stdlib 2 (vendored in libft/) ships its own copy of ft_printf; this project's sources replace it.
 LIBFT_SRCS	= $(filter-out ${LIBFT}/src/print/ft_printf%.c,$(sort $(wildcard ${LIBFT}/src/*/*.c)))
 # what the tests and the browser build link: no file reading
 LIBFT_PURE	= $(filter-out ${LIBFT}/src/file/% ${LIBFT}/src/string/get_next_line.c,${LIBFT_SRCS})
@@ -66,7 +54,7 @@ docs-serve:	web  ## live-reload docs at http://localhost:3000
 e2e:		docs  ## Playwright on the built site (SITE_URL=... for the live one)
 					cd web && npx playwright test
 
-libft-sync:	## vendor libft release V (make libft-sync V=2.1.0); never edit libft/ by hand
+libft-sync:	## vendor c-stdlib release V (make libft-sync V=2.1.0); never edit libft/ by hand
 					sh libft/sync.sh ${V}
 
 help:		## list targets

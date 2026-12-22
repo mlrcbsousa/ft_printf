@@ -4,13 +4,13 @@ description: printf written from scratch in C. Variadic arguments, a table of co
 ---
 
 <Hero
-  label="ft_printf"
+  label="variadic-printf"
   title={<>printf,<br />from scratch.</>}
   lead="A reimplementation of printf in C: it walks the format string, hands each conversion to a small function, and pulls the next argument off the variadic list. It supports %c %s %p %d %i %u %x %X and %%, and returns the number of bytes written, like the real one."
   image="assets/playground.png"
   imageAlt="The browser playground: a format string, its arguments, and ft_printf's output next to printf"
   demo="demo/"
-  github="https://github.com/mlrcbsousa/ft_printf"
+  github="https://github.com/mlrcbsousa/variadic-printf"
 />
 
 <Spec items={[["language", "C"], ["output", "libftprintf.a static library"], ["conversions", "c s p d i u x X %"], ["browser build", "WebAssembly, no emscripten"]]} />
@@ -18,8 +18,8 @@ description: printf written from scratch in C. Variadic arguments, a table of co
 ## Quick start
 
 ```bash
-git clone https://github.com/mlrcbsousa/ft_printf.git && cd ft_printf
-make         # builds libftprintf.a (libft included)
+git clone https://github.com/mlrcbsousa/variadic-printf.git && cd variadic-printf
+make         # builds libftprintf.a (c-stdlib included)
 make test    # compares every case with the C library's printf, with sanitizers
 ```
 

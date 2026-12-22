@@ -1,7 +1,7 @@
 import { createMDX } from "fumadocs-mdx/next";
 
 const withMDX = createMDX();
-const basePath = process.env.DOCS_BASE_PATH ?? "/ft_printf";
+const basePath = process.env.DOCS_BASE_PATH ?? "/variadic-printf";
 
 /** @type {import('next').NextConfig} */
 const config = {

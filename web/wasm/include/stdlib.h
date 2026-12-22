@@ -1,4 +1,4 @@
-/* Freestanding stand-in for the browser build: libft only needs malloc and free. */
+/* Freestanding stand-in for the browser build: the library only needs malloc and free. */
 #ifndef STDLIB_H
 # define STDLIB_H
 # include <stddef.h>

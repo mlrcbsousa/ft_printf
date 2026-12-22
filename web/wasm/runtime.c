@@ -1,5 +1,5 @@
 /*
-** The smallest runtime libft needs in WebAssembly: malloc, free and write.
+** The smallest runtime the library needs in WebAssembly: malloc, free and write.
 ** malloc is a first-fit free list over memory grown with memory.grow, with an
 ** 8-byte header per block, so the page can show live allocations and catch
 ** leaks. write() is imported from JavaScript, which prints fd 1 and 2.
